@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WaniKani Dark Mode
 // @namespace    https://github.com/tobiasgbg/wanikani-dark-mode
-// @version      1.0.2
+// @version      1.0.3
 // @description  A clean modern slate/charcoal dark mode for WaniKani that preserves classic radical, kanji, and vocabulary colors, with a navbar toggle button.
 // @author       tobiasgbg
 // @license      MIT
@@ -456,10 +456,10 @@
                 text-shadow: none !important;
             }
 
-            html.${DARK_CLASS} .quiz-input__input-container:not([correct="true"]):not([correct="false"]) {
-                background-color: var(--wk-dm-surface-alt) !important;
-                border: 1px solid var(--wk-dm-border) !important;
-                box-shadow: 0 2px 0 #0b0d10 !important;
+            html.${DARK_CLASS} .quiz-input__input-container:not([correct="true"]):not([correct="false"]):not([data-wk-color-hint]) {
+                background-color: var(--wk-dm-surface-alt);
+                border: 1px solid var(--wk-dm-border);
+                box-shadow: 0 2px 0 #0b0d10;
             }
 
             html.${DARK_CLASS} .quiz-input__input-container[correct="true"],
@@ -485,11 +485,11 @@
                 color: #ffffff !important;
             }
 
-            html.${DARK_CLASS} .quiz-input__input-container:not([correct="true"]):not([correct="false"]) .quiz-input__input {
-                background-color: var(--wk-dm-surface-alt) !important;
-                color: var(--wk-dm-text) !important;
-                border-color: var(--wk-dm-border) !important;
-                box-shadow: none !important;
+            html.${DARK_CLASS} .quiz-input__input-container:not([correct="true"]):not([correct="false"]):not([data-wk-color-hint]) .quiz-input__input {
+                background-color: var(--wk-dm-surface-alt);
+                color: var(--wk-dm-text);
+                border-color: var(--wk-dm-border);
+                box-shadow: none;
                 text-shadow: none !important;
                 caret-color: #ffffff;
             }
