@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WaniKani Dark Mode
 // @namespace    https://github.com/tobiasgbg/wanikani-dark-mode
-// @version      1.0.0
+// @version      1.0.1
 // @description  A clean modern slate/charcoal dark mode for WaniKani that preserves classic radical, kanji, and vocabulary colors, with a navbar toggle button.
 // @author       tobiasgbg
 // @license      MIT
@@ -462,6 +462,29 @@
                 box-shadow: 0 2px 0 #0b0d10 !important;
             }
 
+            html.${DARK_CLASS} .quiz-input__input-container[correct="true"],
+            html.${DARK_CLASS} .quiz-input__input-container[correct="true"] .quiz-input__input {
+                background-color: #88cc00 !important;
+                color: #ffffff !important;
+                border-color: #6ea600 !important;
+                box-shadow: 0 2px 0 #558000 !important;
+                text-shadow: none !important;
+            }
+
+            html.${DARK_CLASS} .quiz-input__input-container[correct="false"],
+            html.${DARK_CLASS} .quiz-input__input-container[correct="false"] .quiz-input__input {
+                background-color: #ff0033 !important;
+                color: #ffffff !important;
+                border-color: #cc0029 !important;
+                box-shadow: 0 2px 0 #99001f !important;
+                text-shadow: none !important;
+            }
+
+            html.${DARK_CLASS} .quiz-input__input-container[correct="true"] .quiz-input__submit-button,
+            html.${DARK_CLASS} .quiz-input__input-container[correct="false"] .quiz-input__submit-button {
+                color: #ffffff !important;
+            }
+
             html.${DARK_CLASS} .quiz-input__input-container:not([correct="true"]):not([correct="false"]) .quiz-input__input {
                 background-color: var(--wk-dm-surface-alt) !important;
                 color: var(--wk-dm-text) !important;
@@ -767,7 +790,7 @@
             }
 
             /* Forms, Inputs, Modals & Settings Pages */
-            html.${DARK_CLASS} input[type="text"],
+            html.${DARK_CLASS} input[type="text"]:not(.quiz-input__input),
             html.${DARK_CLASS} input[type="search"],
             html.${DARK_CLASS} input[type="email"],
             html.${DARK_CLASS} input[type="password"],
