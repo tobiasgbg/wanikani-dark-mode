@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WaniKani Dark Mode
 // @namespace    https://github.com/tobiasgbg/wanikani-dark-mode
-// @version      1.0.1
+// @version      1.0.2
 // @description  A clean modern slate/charcoal dark mode for WaniKani that preserves classic radical, kanji, and vocabulary colors, with a navbar toggle button.
 // @author       tobiasgbg
 // @license      MIT
@@ -537,6 +537,21 @@
             html.${DARK_CLASS} .additional-content__item--open {
                 background-color: var(--wk-dm-surface-hover) !important;
                 border-color: #3d4555 !important;
+            }
+
+            html.${DARK_CLASS} .additional-content__item--open::after,
+            html.${DARK_CLASS} .additional-content__item::after {
+                border-bottom-color: var(--wk-dm-border) !important;
+            }
+
+            /* Remove light-mode white text-shadow across panels & item info to keep text crisp */
+            html.${DARK_CLASS} .additional-content *,
+            html.${DARK_CLASS} .subject-info *,
+            html.${DARK_CLASS} .subject-section *,
+            html.${DARK_CLASS} .reading-with-audio *,
+            html.${DARK_CLASS} .dashboard *,
+            html.${DARK_CLASS} .wk-panel * {
+                text-shadow: none !important;
             }
 
             html.${DARK_CLASS} .additional-content__content,
