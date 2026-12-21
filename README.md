@@ -7,7 +7,7 @@ Designed to pair seamlessly with **[WaniKani Dashboard Level Display](https://gi
 ## Features
 
 - **Modern slate/charcoal palette:** Dark neutral backgrounds (`#121417` / `#1b1e24`) with crisp readable text (`#eceff4`) while keeping classic WaniKani accent colors for radicals, kanji, and vocabulary.
-- **Full-site coverage:** Themes the dashboard (including modular widgets), reviews, lessons, extra study, level/subject pages, dropdowns, modals, footer, and WKOF settings dialogs.
+- **Full-site coverage:** Themes the dashboard (including modular widgets), reviews, lessons, extra study, level/subject pages, dropdowns, modals, footer, and WKOF settings dialogs — while preserving clear visual distinction between **Meaning** (neutral dark slate) and **Reading** (deep ocean cyan) quiz banners.
 - **Clean startup & compatibility:** Runs at `document-end` so it stays fully compatible with WKOF and queue-manipulating userscripts such as Reorder Omega.
 - **Navbar toggle button + shortcut:** Click the sun/moon pill button in the top-right header (or press `Alt+Shift+D` on any page, including during reviews) to toggle between dark and light mode. Your preference is saved in `localStorage` and synced across tabs.
 - **No external dependencies required:** Works standalone and automatically themes WaniKani Open Framework (WKOF) dialogs and companion scripts.

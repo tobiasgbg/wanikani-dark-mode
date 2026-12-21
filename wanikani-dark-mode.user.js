@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WaniKani Dark Mode
 // @namespace    https://github.com/tobiasgbg/wanikani-dark-mode
-// @version      1.0.3
+// @version      1.1.0
 // @description  A clean modern slate/charcoal dark mode for WaniKani that preserves classic radical, kanji, and vocabulary colors, with a navbar toggle button.
 // @author       tobiasgbg
 // @license      MIT
@@ -447,6 +447,23 @@
                 border-bottom: 1px solid var(--wk-dm-border) !important;
                 box-shadow: none !important;
                 text-shadow: none !important;
+                transition: background-color 0.2s ease, border-color 0.2s ease;
+            }
+
+            /* Preserve native Meaning vs Reading visual distinction in dark mode */
+            html.${DARK_CLASS} .quiz-input__question-type-container[data-wk-dm-question-type="reading"]:not([data-wk-color-hint]),
+            html.${DARK_CLASS} .quiz-input__question-type-container[data-question-type="reading"]:not([data-wk-color-hint]) {
+                background-color: #155e75 !important;
+                border-top-color: #22d3ee !important;
+                border-bottom-color: #164e63 !important;
+                color: #ffffff !important;
+            }
+
+            html.${DARK_CLASS} .quiz-input__question-type-container[data-wk-dm-question-type="reading"]:not([data-wk-color-hint]) .quiz-input__question-type,
+            html.${DARK_CLASS} .quiz-input__question-type-container[data-wk-dm-question-type="reading"]:not([data-wk-color-hint]) .quiz-input__question-category,
+            html.${DARK_CLASS} .quiz-input__question-type-container[data-question-type="reading"]:not([data-wk-color-hint]) .quiz-input__question-type,
+            html.${DARK_CLASS} .quiz-input__question-type-container[data-question-type="reading"]:not([data-wk-color-hint]) .quiz-input__question-category {
+                color: #ffffff !important;
             }
 
             html.${DARK_CLASS} .quiz-input__question-type,
@@ -1125,9 +1142,27 @@
         }
     }
 
+    function syncQuizQuestionType(explicitType) {
+        const container = document.querySelector('.quiz-input__question-type-container');
+        if (!container) return;
+
+        let qType = explicitType ? String(explicitType).toLowerCase() : '';
+        if (!qType) {
+            const typeEl = container.querySelector('.quiz-input__question-type');
+            const text = typeEl?.textContent?.trim().toLowerCase() || '';
+            if (text.includes('reading')) qType = 'reading';
+            else if (text.includes('meaning')) qType = 'meaning';
+        }
+
+        if (qType === 'reading' || qType === 'meaning') {
+            container.setAttribute('data-wk-dm-question-type', qType);
+        }
+    }
+
     function waitForHeaderAndMount() {
         applyThemeClass(isDarkEnabled());
         ensureStylesInHead();
+        syncQuizQuestionType();
 
         const existing = document.getElementById(TOGGLE_ID);
         if (existing && isVisible(existing)) {
@@ -1204,4 +1239,9 @@
     document.addEventListener('turbo:load', scheduleMount);
     document.addEventListener('turbo:frame-load', scheduleMount);
     window.addEventListener('pageshow', scheduleMount);
+    window.addEventListener('willShowNextQuestion', (event) => {
+        const qType = event?.detail?.questionType;
+        syncQuizQuestionType(qType);
+        window.requestAnimationFrame(() => syncQuizQuestionType(qType));
+    });
 })();
