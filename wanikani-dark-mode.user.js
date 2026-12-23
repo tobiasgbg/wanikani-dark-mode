@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WaniKani Dark Mode
 // @namespace    https://github.com/tobiasgbg/wanikani-dark-mode
-// @version      1.1.1
+// @version      1.1.2
 // @description  A clean modern slate/charcoal dark mode for WaniKani that preserves classic radical, kanji, and vocabulary colors, with a navbar toggle button.
 // @author       tobiasgbg
 // @license      MIT
@@ -450,28 +450,35 @@
                 transition: background-color 0.2s ease, border-color 0.2s ease;
             }
 
-            /* Preserve native Meaning vs Reading visual distinction in dark mode (Meaning = dark, Reading = light) */
+            /* Preserve native Meaning vs Reading visual distinction in dark mode (Meaning = light, Reading = dark) */
             html.${DARK_CLASS} .quiz-input__question-type-container[data-wk-dm-question-type="meaning"]:not([data-wk-color-hint]),
             html.${DARK_CLASS} .quiz-input__question-type-container[data-question-type="meaning"]:not([data-wk-color-hint]) {
-                background-color: #14171c !important;
-                border-top-color: var(--wk-dm-border) !important;
-                border-bottom-color: var(--wk-dm-border) !important;
-                color: #eceff4 !important;
-            }
-
-            html.${DARK_CLASS} .quiz-input__question-type-container[data-wk-dm-question-type="reading"]:not([data-wk-color-hint]),
-            html.${DARK_CLASS} .quiz-input__question-type-container[data-question-type="reading"]:not([data-wk-color-hint]) {
                 background-color: #e5e7eb !important;
                 border-top-color: #d1d5db !important;
                 border-bottom-color: #d1d5db !important;
                 color: #121417 !important;
             }
 
+            html.${DARK_CLASS} .quiz-input__question-type-container[data-wk-dm-question-type="meaning"]:not([data-wk-color-hint]) .quiz-input__question-type,
+            html.${DARK_CLASS} .quiz-input__question-type-container[data-wk-dm-question-type="meaning"]:not([data-wk-color-hint]) .quiz-input__question-category,
+            html.${DARK_CLASS} .quiz-input__question-type-container[data-question-type="meaning"]:not([data-wk-color-hint]) .quiz-input__question-type,
+            html.${DARK_CLASS} .quiz-input__question-type-container[data-question-type="meaning"]:not([data-wk-color-hint]) .quiz-input__question-category {
+                color: #121417 !important;
+            }
+
+            html.${DARK_CLASS} .quiz-input__question-type-container[data-wk-dm-question-type="reading"]:not([data-wk-color-hint]),
+            html.${DARK_CLASS} .quiz-input__question-type-container[data-question-type="reading"]:not([data-wk-color-hint]) {
+                background-color: #14171c !important;
+                border-top-color: var(--wk-dm-border) !important;
+                border-bottom-color: var(--wk-dm-border) !important;
+                color: #eceff4 !important;
+            }
+
             html.${DARK_CLASS} .quiz-input__question-type-container[data-wk-dm-question-type="reading"]:not([data-wk-color-hint]) .quiz-input__question-type,
             html.${DARK_CLASS} .quiz-input__question-type-container[data-wk-dm-question-type="reading"]:not([data-wk-color-hint]) .quiz-input__question-category,
             html.${DARK_CLASS} .quiz-input__question-type-container[data-question-type="reading"]:not([data-wk-color-hint]) .quiz-input__question-type,
             html.${DARK_CLASS} .quiz-input__question-type-container[data-question-type="reading"]:not([data-wk-color-hint]) .quiz-input__question-category {
-                color: #121417 !important;
+                color: #eceff4 !important;
             }
 
             html.${DARK_CLASS} .quiz-input__question-type,
