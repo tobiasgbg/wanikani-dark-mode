@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WaniKani Dark Mode
 // @namespace    https://github.com/tobiasgbg/wanikani-dark-mode
-// @version      1.1.3
+// @version      1.1.4
 // @description  A clean modern slate/charcoal dark mode for WaniKani that preserves classic radical, kanji, and vocabulary colors, with a navbar toggle button.
 // @author       tobiasgbg
 // @license      MIT
@@ -615,8 +615,7 @@
             html.${DARK_CLASS} .lesson-picker__footer .wk-button__content,
             html.${DARK_CLASS} [class*="lesson-picker"] [class*="footer"] button,
             html.${DARK_CLASS} [class*="lesson-picker"] [class*="footer"] a,
-            html.${DARK_CLASS} [class*="lesson-picker"] [class*="footer"] .wk-button__content,
-            html.${DARK_CLASS} [class*="lesson-picker"] [class*="button"]:not(label) {
+            html.${DARK_CLASS} [class*="lesson-picker"] [class*="footer"] .wk-button__content {
                 background-color: var(--wk-dm-surface-alt) !important;
                 color: #ffffff !important;
                 border: 1px solid #3a4252 !important;
@@ -629,6 +628,20 @@
             html.${DARK_CLASS} [class*="lesson-picker"] [class*="footer"] button *,
             html.${DARK_CLASS} [class*="lesson-picker"] [class*="footer"] a * {
                 color: #ffffff !important;
+            }
+
+            /* Selected item count badge inside Lesson Picker "Start Lessons" button */
+            html.${DARK_CLASS} .lesson-picker__footer [class*="count"],
+            html.${DARK_CLASS} .lesson-picker__footer [class*="badge"],
+            html.${DARK_CLASS} .lesson-picker__footer .wk-button__content > span:not(.wk-button__text):not(.wk-button__icon),
+            html.${DARK_CLASS} [class*="lesson-picker"] [class*="footer"] [class*="count"],
+            html.${DARK_CLASS} [class*="lesson-picker"] [class*="footer"] [class*="badge"],
+            html.${DARK_CLASS} [class*="lesson-picker"] [class*="footer"] button > span:not([class*="text"]):not([class*="icon"]):not([class*="content"]):not([class*="edge"]):not([class*="shadow"]),
+            html.${DARK_CLASS} [class*="lesson-picker"] [class*="footer"] a > span:not([class*="text"]):not([class*="icon"]):not([class*="content"]):not([class*="edge"]):not([class*="shadow"]) {
+                background-color: #121417 !important;
+                color: #ffffff !important;
+                border: 1px solid #3a4252 !important;
+                box-shadow: none !important;
             }
 
             html.${DARK_CLASS} .lesson-picker__footer button:hover,
