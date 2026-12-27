@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WaniKani Dark Mode
 // @namespace    https://github.com/tobiasgbg/wanikani-dark-mode
-// @version      1.1.4
+// @version      1.1.5
 // @description  A clean modern slate/charcoal dark mode for WaniKani that preserves classic radical, kanji, and vocabulary colors, with a navbar toggle button.
 // @author       tobiasgbg
 // @license      MIT
@@ -277,8 +277,20 @@
             }
 
             html.${DARK_CLASS} .review-forecast__day-header:hover,
+            html.${DARK_CLASS} .review-forecast__day-header:focus-visible,
+            html.${DARK_CLASS} [class*="review-forecast"] button:hover,
+            html.${DARK_CLASS} [class*="review-forecast"] button:focus-visible,
+            html.${DARK_CLASS} [class*="review-forecast"] summary:hover,
+            html.${DARK_CLASS} [class*="review-forecast"] summary:focus-visible,
+            html.${DARK_CLASS} [class*="review-forecast"] details[open] > summary,
+            html.${DARK_CLASS} [class*="review-forecast"] tr:hover,
+            html.${DARK_CLASS} [class*="review-forecast"] tr:hover > td,
+            html.${DARK_CLASS} [class*="review-forecast"] tr:hover > th,
+            html.${DARK_CLASS} [class*="review-forecast"] [class*="day"]:not([class*="bar"]):not([class*="meter"]):not([class*="fill"]):not([class*="progress"]):hover,
+            html.${DARK_CLASS} [class*="review-forecast"] [class*="row"]:not([class*="bar"]):not([class*="meter"]):not([class*="fill"]):not([class*="progress"]):hover,
             html.${DARK_CLASS} .dashboard-lists__list-item:hover {
-                background-color: var(--wk-dm-surface-alt) !important;
+                background-color: var(--wk-dm-surface-hover) !important;
+                color: var(--wk-dm-text) !important;
             }
 
             /* Buttons: WaniKani composite .wk-button & dashboard action buttons */
