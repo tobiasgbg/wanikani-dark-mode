@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WaniKani Dark Mode
 // @namespace    https://github.com/tobiasgbg/wanikani-dark-mode
-// @version      1.1.2
+// @version      1.1.3
 // @description  A clean modern slate/charcoal dark mode for WaniKani that preserves classic radical, kanji, and vocabulary colors, with a navbar toggle button.
 // @author       tobiasgbg
 // @license      MIT
@@ -666,17 +666,27 @@
             html.${DARK_CLASS} .subject-readings__reading-items,
             html.${DARK_CLASS} .context-sentences__sentence,
             html.${DARK_CLASS} .subject-hint__title,
-            html.${DARK_CLASS} .subject-hint__text {
+            html.${DARK_CLASS} .subject-hint__text,
+            html.${DARK_CLASS} .wk-hint__title,
+            html.${DARK_CLASS} .wk-hint__text,
+            html.${DARK_CLASS} .wk-hint__content,
+            html.${DARK_CLASS} .wk-hint__icon,
+            html.${DARK_CLASS} .wk-hint wk-icon {
                 color: var(--wk-dm-text) !important;
                 border-color: var(--wk-dm-border) !important;
             }
 
             html.${DARK_CLASS} .subject-hint,
+            html.${DARK_CLASS} .wk-hint,
+            html.${DARK_CLASS} .subject-info aside,
+            html.${DARK_CLASS} .subject-section aside,
+            html.${DARK_CLASS} .additional-content aside,
             html.${DARK_CLASS} .user-note__text,
             html.${DARK_CLASS} .user-synonyms__synonym {
                 background-color: var(--wk-dm-surface-alt) !important;
-                border-color: var(--wk-dm-border) !important;
+                border: 1px solid var(--wk-dm-border) !important;
                 color: var(--wk-dm-text) !important;
+                box-shadow: none !important;
             }
 
             /* Preserve classic inline subject tags in mnemonics */
